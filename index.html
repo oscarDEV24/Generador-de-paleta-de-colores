@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Paletas de colores</title>
+
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Generador de paleta de colores.</h1>
+        <p class="subtitulo">Preciona ESPACIO o el botón GENERAR | Click en un color para copiar</p>
+
+        <div class="paleta" id="paleta"></div>
+
+        <div class="controles">
+            <button class="generar-btn" onclick="generarPaleta()">
+                🎲 Generar Nueva Paleta
+            </button>
+            <button class="unlock-all-btn" onclick="unlockAll()">
+                🔓 Desbloquear Todos
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Color copiado en el portapales! ✓</div>
+
+    <script src="/js/scripts.js"></script>
+</body>
+</html>
