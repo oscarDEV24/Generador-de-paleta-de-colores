@@ -33,7 +33,7 @@ function renderPaleta() {
         colorBox.style.backgroundColor = color;
 
         colorBox.innerHTML = `
-            <button class="lock-btn" onclick="toggleLock(${index})">
+            <button class="unlock-all-btn" onclick="toggleLock(${index})">
                 ${locked[index] ? '🔒' : '🔓'}
             </button>
             <div class="color-info">
@@ -43,14 +43,35 @@ function renderPaleta() {
         `;
 
         colorBox.addEventListener('click', (e) => {
-            if (!e.target.classList.containers('lock-btn')) {
+            if (!e.target.classList.contains('unlock-all-btn')) {
                 navigator.clipboard.writeText(color);
-                alert(`Color ${color} copiado`);
+                showToast(`Color ${color} copiado ✓`);
             }
         });
 
         paleta.appendChild(colorBox);
     });
+}
+
+document.addEventListener("Keydown", (e) => {
+    if(e.code === "Space") {
+        generarPaleta();
+    }
+});
+
+function showToast(text) {
+    const toast = document.getElementById("toast");
+    toast.textContent = text;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 1500);
+}
+
+function unlockAll() {
+    locked = locked.map(() => false);
+    renderPaleta();
 }
 
 function toggleLock(index) {
