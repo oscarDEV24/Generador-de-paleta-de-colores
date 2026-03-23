@@ -53,7 +53,7 @@ function renderPaleta() {
     });
 }
 
-document.addEventListener("Keydown", (e) => {
+document.addEventListener("keydown", (e) => {
     if(e.code === "Space") {
         generarPaleta();
     }
